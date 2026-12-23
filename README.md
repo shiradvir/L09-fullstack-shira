@@ -26,4 +26,5 @@
 ![B3 Frontend Connected](screens/b3-frontend-connected.png)
 
 ### B4 – המסדרון הפרטי מהטלפון (Cloudflare Tunnel)
-![B4 Tunnel Phone](screens/b4-tunnel-phone.png)
+![B4 Tunnel Phone](screens/b4-tunnel-phone.jpeg)
+
