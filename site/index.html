@@ -45,5 +45,38 @@
     <p>האתר הראשון שלנו באוויר! נבנה על ידי <strong>שירה ופלומה</strong> במסגרת קורס סוכני AI ו-Vibe Coding.</p>
     <p>בשלב הבא נחבר את חדר האוכל הזה למטבח (Worker) שיבדוק מנות ואלרגנים.</p>
   </div>
+<section style="margin-top:24px;padding:16px;border:1px solid #ddd;border-radius:12px;direction:rtl;font-family:sans-serif;">
+  <h2>תפריט המסעדה – בדיקת אגוזים</h2>
+  <div style="margin:12px 0;">
+    <strong>1. עוגת גזר</strong>
+    <button onclick="checkNuts(1)" style="margin-right:8px;padding:6px 12px;cursor:pointer;">יש בזה אגוזים?</button>
+    <span id="ans-1" style="margin-right:8px;font-weight:bold;"></span>
+  </div>
+  <div style="margin:12px 0;">
+    <strong>2. סלט ירקות</strong>
+    <button onclick="checkNuts(2)" style="margin-right:8px;padding:6px 12px;cursor:pointer;">יש בזה אגוזים?</button>
+    <span id="ans-2" style="margin-right:8px;font-weight:bold;"></span>
+  </div>
+  <div style="margin:12px 0;">
+    <strong>3. קערת קוואקר עם שקדים</strong>
+    <button onclick="checkNuts(3)" style="margin-right:8px;padding:6px 12px;cursor:pointer;">יש בזה אגוזים?</button>
+    <span id="ans-3" style="margin-right:8px;font-weight:bold;"></span>
+  </div>
+</section>
+<script>
+  const WORKER_URL = "https://chef-kitchen-shira.shiradvir.workers.dev";
+  async function checkNuts(dishId) {
+    const el = document.getElementById("ans-" + dishId);
+    el.textContent = "בודק עם השף...";
+    try {
+      const res = await fetch(`${WORKER_URL}/?dish=${dishId}`);
+      const data = await res.json();
+      el.textContent = data.answer || data.error || "שגיאה";
+    } catch (e) {
+      el.textContent = "שגיאה בפנייה למטבח";
+    }
+  }
+</script>
 </body>
 </html>
+
